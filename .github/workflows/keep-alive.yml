@@ -1,0 +1,15 @@
+name: Keep Supabase Alive
+on:
+  schedule:
+    - cron: '0 8 */3 * *' # يعمل تلقائياً كل 3 أيام الساعة 8 صباحاً
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -s -o /dev/null -w "%{http_code}" \
+            "https://vwtprvodmxxkuhcvzlxh.supabase.co/rest/v1/" \
+            -H "apikey: sb_publishable_nq98iRW9P7o3g6msGEaJFg_obQp6Gpp"
