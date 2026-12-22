@@ -10,6 +10,8 @@ jobs:
     steps:
       - name: Ping Supabase
         run: |
-          curl -s -o /dev/null -w "%{http_code}" \
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
             "https://vwtprvodmxxkuhcvzlxh.supabase.co/rest/v1/" \
-            -H "apikey: sb_publishable_nq98iRW9P7o3g6msGEaJFg_obQp6Gpp"
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}")
+          echo "HTTP Status: $code"
+          test "$code" -ge 200 -a "$code" -lt 400
