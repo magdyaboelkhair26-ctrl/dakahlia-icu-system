@@ -12,6 +12,7 @@ jobs:
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" \
             "https://vwtprvodmxxkuhcvzlxh.supabase.co/rest/v1/" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}")
+                       -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
           echo "HTTP Status: $code"
           test "$code" -ge 200 -a "$code" -lt 400
